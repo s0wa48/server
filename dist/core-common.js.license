@@ -284,7 +284,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 4.5.0
 	- license: Apache-2.0
 - axios
-	- version: 1.13.4
+	- version: 1.13.5
 	- license: MIT
 - balanced-match
 	- version: 1.0.2
@@ -629,7 +629,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 1.4.1
 	- license: MIT
 - qs
-	- version: 6.14.1
+	- version: 6.14.2
 	- license: BSD-3-Clause
 - query-string
 	- version: 9.3.1
