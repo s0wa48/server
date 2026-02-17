@@ -18,6 +18,9 @@
 	<projectFiles>
 		<file name="core/BackgroundJobs/ExpirePreviewsJob.php"/>
 		<file name="lib/public/IContainer.php"/>
+		<file name="build/psalm/ITypedQueryBuilderTest.php"/>
+		<file name="lib/private/DB/QueryBuilder/TypedQueryBuilder.php"/>
+		<file name="lib/public/DB/QueryBuilder/ITypedQueryBuilder.php"/>
 		<ignoreFiles>
 			<directory name="apps/**/composer"/>
 			<directory name="apps/**/tests"/>
@@ -29,4 +32,11 @@
 	<extraFiles>
 		<directory name="3rdparty"/>
 	</extraFiles>
+	<issueHandlers>
+		<UnusedVariable>
+			<errorLevel type="suppress">
+				<file name="build/psalm/ITypedQueryBuilderTest.php"/>
+			</errorLevel>
+		</UnusedVariable>
+	</issueHandlers>
 </psalm>

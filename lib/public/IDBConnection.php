@@ -17,6 +17,7 @@ use OCP\DB\Exception;
 use OCP\DB\IPreparedStatement;
 use OCP\DB\IResult;
 use OCP\DB\QueryBuilder\IQueryBuilder;
+use OCP\DB\QueryBuilder\ITypedQueryBuilder;
 
 /**
  * Interface IDBConnection
@@ -56,6 +57,13 @@ interface IDBConnection {
 	 * @since 8.2.0
 	 */
 	public function getQueryBuilder();
+
+	/**
+	 * Gets the ITypedQueryBuilder for the connection.
+	 *
+	 * @since 34.0.0
+	 */
+	public function getTypedQueryBuilder(): ITypedQueryBuilder;
 
 	/**
 	 * Used to abstract the Nextcloud database access away
