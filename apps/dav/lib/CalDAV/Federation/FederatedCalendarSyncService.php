@@ -77,10 +77,10 @@ class FederatedCalendarSyncService extends ASyncService {
 			if ($ex->getCode() === Http::STATUS_UNAUTHORIZED) {
 				// Remote server revoked access to the calendar => remove it
 				$this->federatedCalendarMapper->delete($calendar);
-				$this->logger->error("Authorization failed, remove federated calendar: {$credentials['remoteUrl']}", [
+				$this->logger->warning("Authorization failed, remove federated calendar: {$credentials['remoteUrl']}", [
 					'app' => 'dav',
 				]);
-				throw $ex;
+				return 0;
 			}
 			$this->logger->error('Client exception:', ['app' => 'dav', 'exception' => $ex]);
 			throw $ex;
