@@ -425,6 +425,42 @@ class TaskProcessingApiController extends OCSController {
 	}
 
 	/**
+	 * Returns queue statistics for task processing
+	 *
+	 * Returns the count of scheduled and running tasks, optionally filtered
+	 * by task type(s). Designed for external scalers (e.g. KEDA) to poll
+	 * for task queue depth. Admin-only endpoint authenticated via app_password.
+	 *
+	 * @param string|null $taskTypeId Comma-separated list of task type IDs to filter by
+	 * @return DataResponse<Http::STATUS_OK, array{scheduled: int, running: int}, array{}>|DataResponse<Http::STATUS_INTERNAL_SERVER_ERROR, array{message: string}, array{}>
+	 *
+	 * 200: Queue stats returned
+	 */
+	#[NoCSRFRequired]
+	#[ApiRoute(verb: 'GET', url: '/queue_stats', root: '/taskprocessing')]
+	public function queueStats(?string $taskTypeId = null): DataResponse {
+		# TODO: bruteforce protection?
+		try {
+			$taskTypeIds = [];
+			if ($taskTypeId !== null) {
+				$taskTypeIds = array_map('trim', explode(',', $taskTypeId));
+				$taskTypeIds = array_filter($taskTypeIds, fn (string $id) => $id !== '');
+				$taskTypeIds = array_values($taskTypeIds);
+			}
+
+			$scheduled = $this->taskProcessingManager->countTasks(Task::STATUS_SCHEDULED, $taskTypeIds);
+			$running = $this->taskProcessingManager->countTasks(Task::STATUS_RUNNING, $taskTypeIds);
+
+			return new DataResponse([
+				'scheduled' => $scheduled,
+				'running' => $running,
+			]);
+		} catch (Exception) {
+			return new DataResponse(['message' => $this->l->t('Internal error')], Http::STATUS_INTERNAL_SERVER_ERROR);
+		}
+	}
+
+	/**
 	 * Returns the contents of a file referenced in a task
 	 *
 	 * @param int $taskId The id of the task
